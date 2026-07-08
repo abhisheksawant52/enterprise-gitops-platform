@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: gitops-platform
+  labels:
+    app.kubernetes.io/name: gitops-platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: gitops-platform
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+      protocol: TCP

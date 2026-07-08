@@ -1,0 +1,30 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: require-governance-labels
+  annotations:
+    policies.kyverno.io/title: Require governance labels
+    policies.kyverno.io/category: GitOps Guardrails
+    policies.kyverno.io/severity: medium
+    policies.kyverno.io/description: >-
+      Every workload must carry the `team` and `app.kubernetes.io/managed-by`
+      labels so ownership and provenance can be traced back through GitOps.
+spec:
+  validationFailureAction: Enforce
+  background: true
+  rules:
+    - name: check-for-labels
+      match:
+        any:
+          - resources:
+              kinds:
+                - Deployment
+                - StatefulSet
+                - DaemonSet
+      validate:
+        message: "The labels 'team' and 'app.kubernetes.io/managed-by' are required."
+        pattern:
+          metadata:
+            labels:
+              team: "?*"
+              app.kubernetes.io/managed-by: "?*"

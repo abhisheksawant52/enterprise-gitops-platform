@@ -1,0 +1,6 @@
+# Runtime dependencies. For development install `pip install -e ".[dev]"`.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+email-validator>=2.1

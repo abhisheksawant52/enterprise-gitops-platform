@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: gitops-platform-dev
+namePrefix: dev-
+
+resources:
+  - ../../base
+
+patches:
+  - path: replicas-patch.yaml
+    target:
+      kind: Deployment
+      name: gitops-platform
+
+configMapGenerator:
+  - name: gitops-platform-env
+    literals:
+      - GITOPS_ENVIRONMENT=dev
+      - GITOPS_LOG_LEVEL=DEBUG
